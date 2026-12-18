@@ -903,7 +903,7 @@ html[data-scene] .slab {
   gap: var(--s-5);
 }
 </style>
-<style>.built-with{position:fixed;top:14px;right:20px;z-index:50;display:flex;align-items:center;gap:12px;font:600 13px/1 var(--font-display,system-ui,sans-serif);letter-spacing:.06em;color:var(--c-muted,#9a93b0)}.built-with a{position:relative;display:inline-flex;isolation:isolate;line-height:0}.built-with img{display:block;height:24px;width:auto;opacity:.92;transition:opacity .25s}.built-with a::before{content:"";position:absolute;inset:-14px -22px;z-index:-1;border-radius:999px;background:radial-gradient(closest-side,var(--c-accent,#b794ff),transparent);filter:blur(8px);opacity:0;transition:opacity .3s}.built-with a:hover::before,.built-with a:focus-visible::before{opacity:.65}.built-with a:hover img,.built-with a:focus-visible img{opacity:1}</style>
+<style>.built-with{position:fixed;bottom:16px;right:24px;z-index:50;display:flex;align-items:center;gap:12px;font:600 13px/1 var(--font-display,system-ui,sans-serif);letter-spacing:.06em;color:var(--c-muted,#9a93b0)}.built-with a{position:relative;display:inline-flex;isolation:isolate;line-height:0}.built-with img{display:block;height:24px;width:auto;opacity:.92;transition:opacity .25s}.built-with a::before{content:"";position:absolute;inset:-14px -22px;z-index:-1;border-radius:999px;background:radial-gradient(closest-side,var(--c-accent,#b794ff),transparent);filter:blur(8px);opacity:0;transition:opacity .3s}.built-with a:hover::before,.built-with a:focus-visible::before{opacity:.65}.built-with a:hover img,.built-with a:focus-visible img{opacity:1}</style>
 <style>[data-section^="made-heat"] .made-heat__row,[data-section^="made-boards"] .made-heat__row{display:flex;justify-content:center;align-items:flex-start;gap:var(--s-6)}</style>
 <style>[data-section="hid-intro"] .slab {
   justify-content: center;
@@ -2352,6 +2352,11 @@ html[data-scene] .slab {
       flex-shrink: 0;
       background: #fff;
       will-change: transform;
+      /* soft edges: the slide fades into the black stage instead of ending on a hard line */
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.1) 8px, rgba(0,0,0,.35) 22px, rgba(0,0,0,.72) 40px, #000 64px, #000 calc(100% - 72px), rgba(0,0,0,.72) calc(100% - 44px), rgba(0,0,0,.3) calc(100% - 22px), rgba(0,0,0,.08) calc(100% - 8px), transparent 100%), linear-gradient(to right, transparent 0, rgba(0,0,0,.45) 20px, #000 52px, #000 calc(100% - 52px), rgba(0,0,0,.45) calc(100% - 20px), transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.1) 8px, rgba(0,0,0,.35) 22px, rgba(0,0,0,.72) 40px, #000 64px, #000 calc(100% - 72px), rgba(0,0,0,.72) calc(100% - 44px), rgba(0,0,0,.3) calc(100% - 22px), rgba(0,0,0,.08) calc(100% - 8px), transparent 100%), linear-gradient(to right, transparent 0, rgba(0,0,0,.45) 20px, #000 52px, #000 calc(100% - 52px), rgba(0,0,0,.45) calc(100% - 20px), transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
     }
 
     /* Slides live in light DOM (via <slot>) so authored CSS still applies.
@@ -2862,6 +2867,8 @@ html[data-scene] .slab {
         height: auto !important;
         background: none;
         will-change: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
       }
       ::slotted(*) {
         position: relative !important;
