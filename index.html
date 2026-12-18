@@ -82,7 +82,7 @@
   --plate-origin: 951px 468px;                  /* the slab's centre: every plate turns about it */
   --d-flip: 1000ms;                             /* a plate turns to its edge, or straightens up */
   --ease-flip: cubic-bezier(0.65, 0, 0.35, 1);
-  --scene-axis-y: 948px;                        /* the scene's one time axis */
+  --scene-axis-y: 912px;                        /* the scene's one time axis */
 
   /* ---------- The board's mesh: the ground of every slide (the app's .board-scene) ---------- */
   --mesh-step: 32px;     /* the app's --s-6 (24px at 1440 wide), scaled to the 1920 canvas */
@@ -2352,12 +2352,12 @@ html[data-scene] .slab {
       flex-shrink: 0;
       background: #fff;
       will-change: transform;
-      /* soft edges: the slide fades into the black stage instead of ending on a hard line */
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.1) 8px, rgba(0,0,0,.35) 22px, rgba(0,0,0,.72) 40px, #000 64px, #000 calc(100% - 72px), rgba(0,0,0,.72) calc(100% - 44px), rgba(0,0,0,.3) calc(100% - 22px), rgba(0,0,0,.08) calc(100% - 8px), transparent 100%), linear-gradient(to right, transparent 0, rgba(0,0,0,.45) 20px, #000 52px, #000 calc(100% - 52px), rgba(0,0,0,.45) calc(100% - 20px), transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.1) 8px, rgba(0,0,0,.35) 22px, rgba(0,0,0,.72) 40px, #000 64px, #000 calc(100% - 72px), rgba(0,0,0,.72) calc(100% - 44px), rgba(0,0,0,.3) calc(100% - 22px), rgba(0,0,0,.08) calc(100% - 8px), transparent 100%), linear-gradient(to right, transparent 0, rgba(0,0,0,.45) 20px, #000 52px, #000 calc(100% - 52px), rgba(0,0,0,.45) calc(100% - 20px), transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-composite: intersect;
     }
+    /* soft edges: the slide fades into the black stage instead of ending on a hard line.
+       Gradient overlays, not a mask, so the animated slides keep fast compositing. */
+    .canvas::before, .canvas::after { content: ""; position: absolute; inset: 0; z-index: 1100; pointer-events: none; }
+    .canvas::before { background: linear-gradient(to bottom, #000 0, rgba(0,0,0,.9) 8px, rgba(0,0,0,.65) 22px, rgba(0,0,0,.28) 40px, rgba(0,0,0,0) 64px) top / 100% 64px no-repeat, linear-gradient(to top, #000 0, rgba(0,0,0,.92) 8px, rgba(0,0,0,.7) 22px, rgba(0,0,0,.28) 44px, rgba(0,0,0,0) 72px) bottom / 100% 72px no-repeat; }
+    .canvas::after { background: linear-gradient(to right, #000 0, rgba(0,0,0,.55) 20px, rgba(0,0,0,0) 52px) left / 52px 100% no-repeat, linear-gradient(to left, #000 0, rgba(0,0,0,.55) 20px, rgba(0,0,0,0) 52px) right / 52px 100% no-repeat; }
 
     /* Slides live in light DOM (via <slot>) so authored CSS still applies.
        We absolutely position each slotted child to stack them. */
@@ -2867,9 +2867,8 @@ html[data-scene] .slab {
         height: auto !important;
         background: none;
         will-change: auto;
-        -webkit-mask-image: none;
-        mask-image: none;
       }
+      .canvas::before, .canvas::after { display: none; }
       ::slotted(*) {
         position: relative !important;
         inset: auto !important;
