@@ -1,5 +1,3 @@
-# Hintelect marketing
+# Hintelect deck
 
-Marketing material for Hintelect.
-
-- `presentation/`: the project presentation. Open `presentation/index.html`, or the published page.
+The Hintelect project presentation. Open `index.html`, or the published page: https://hintelect.github.io/deck/
